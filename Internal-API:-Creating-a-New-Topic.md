@@ -14,8 +14,9 @@ The feature **tmprovider **has been injected into this app's controller.
 //get the NodeModel for creation of topic nodes<br/>
 var nodeModel = tmProvider.getNodeModel();<br/>
 //create an instanceNode<br/>
-var topic = nodeModel.newInstanceNode("AngTestClass2", "ClassType", "jackpark", "My test topic",<br/>
-           "Created to test the AngularApp code", "en", "/images/cogwheel.png", "/images/cogwheel.sm.png", "F");<br/>
+var topic = nodeModel.newInstanceNode("AngTestClass2", "ClassType", "jackpark",<br/>
+         "My test topic", "Created to test the AngularApp code", "en",<br/>
+         "/images/cogwheel.png", "/images/cogwheel.sm.png", "F");<br/>
 //here's what it returned: a JSON object which represents a shell topic<br/>
 console.log("TEST1 "+JSON.stringify(topic));<br/>
 //TEST1 {"Locator":"AngTestClass2","uName":"jackpark","Lang":"en","Label":"My test topic",<br/>
