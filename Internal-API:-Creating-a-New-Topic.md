@@ -11,26 +11,26 @@ The process is simple:
 
 The feature **tmprovider **has been injected into this app's controller.
 
-//get the NodeModel for creation of topic nodes
-var nodeModel = tmProvider.getNodeModel();
-//create an instanceNode
-var topic = nodeModel.newInstanceNode("AngTestClass2", "ClassType", "jackpark", "My test topic",
-           "Created to test the AngularApp code", "en", "/images/cogwheel.png", "/images/cogwheel.sm.png", "F");
-//here's what it returned: a JSON object which represents a shell topic
-console.log("TEST1 "+JSON.stringify(topic));
-//TEST1 {"Locator":"AngTestClass2","uName":"jackpark","Lang":"en","Label":"My test topic",
-// "Details":"Created to test the AngularApp code","LiP":"/images/cogwheel.png",
-// "SiP":"/images/cogwheel.sm.png","IsPvt":"F","SType":"ClassType"}
+//get the NodeModel for creation of topic nodes<br/>
+var nodeModel = tmProvider.getNodeModel();<br/>
+//create an instanceNode<br/>
+var topic = nodeModel.newInstanceNode("AngTestClass2", "ClassType", "jackpark", "My test topic",<br/>
+           "Created to test the AngularApp code", "en", "/images/cogwheel.png", "/images/cogwheel.sm.png", "F");<br/>
+//here's what it returned: a JSON object which represents a shell topic<br/>
+console.log("TEST1 "+JSON.stringify(topic));<br/>
+//TEST1 {"Locator":"AngTestClass2","uName":"jackpark","Lang":"en","Label":"My test topic",<br/>
+// "Details":"Created to test the AngularApp code","LiP":"/images/cogwheel.png",<br/>
+// "SiP":"/images/cogwheel.sm.png","IsPvt":"F","SType":"ClassType"}<br/>
 
-//use the tmprovider to send that shell to BacksideServlet
-tmprovider.submitNewInstanceTopic(topic, "jackpark", userIP, function(err, result) {
+//use the tmprovider to send that shell to BacksideServlet<br/>
+tmprovider.submitNewInstanceTopic(topic, "jackpark", userIP, function(err, result) {<br/>
 
-    //BacksideServlet has converted the shell to a full Node object in the TopicMap and returned it
-    // here.
-     console.log("HAH "+err+" | "+JSON.stringify(result));
-    //HAH null | {"rMsg":"ok","rToken":"","cargo":{"crDt":"2015-07-25T18:54:17-07:00","trCl":["ClassType"],
-    //"crtr":"jackpark",
-    // "lox":"AngTestClass2","sIco":"/images/cogwheel.sm.png","isPrv":"false","_ver":"1437875657385",
-    // "lEdDt":"2015-07-25T18:54:17-07:00","details":["Created to test the AngularApp code"],
-    // "label":["My test topic"],"lIco":"/images/cogwheel.png","inOf":"ClassType"}}
-});
+    //BacksideServlet has converted the shell to a full Node object in the TopicMap and returned it<br/>
+    // here.<br/>
+     console.log("HAH "+err+" | "+JSON.stringify(result));<br/>
+    //HAH null | {"rMsg":"ok","rToken":"","cargo":{"crDt":"2015-07-25T18:54:17-07:00","trCl":["ClassType"],<br/>
+    //"crtr":"jackpark",<br/>
+    // "lox":"AngTestClass2","sIco":"/images/cogwheel.sm.png","isPrv":"false","_ver":"1437875657385",<br/>
+    // "lEdDt":"2015-07-25T18:54:17-07:00","details":["Created to test the AngularApp code"],<br/>
+    // "label":["My test topic"],"lIco":"/images/cogwheel.png","inOf":"ClassType"}}<br/>
+});<br/>
